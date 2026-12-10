@@ -1,6 +1,11 @@
 <p align="center">
-  <img src="images/logo-banner.svg" alt="Cyber Command Center (C3)" width="540">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/logo-banner.svg">
+    <source media="(prefers-color-scheme: light)" srcset="images/logo-banner-light.svg">
+    <img alt="Cyber Command Center (C3)" src="images/logo-banner.svg" width="560">
+  </picture>
 </p>
+
 
 Welcome to Cyber Command Center (C3)—a student cybersecurity intelligence hub, tactical framework reference, and competition operations platform built for Independence High School's CyberPatriot Team 6 ("SEAL Team Six").
 
