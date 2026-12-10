@@ -18,8 +18,11 @@ Welcome to Cyber Command Center (C3)—a student cybersecurity intelligence hub,
 # **🧭 Platform Overview & Features**
 
 • Threat Intelligence Frameworks (/frameworks.html): Phase-by-phase breakdowns of the Lockheed Martin Cyber Kill Chain (7 Phases), Diamond Model of Intrusion Analysis (4 Vertices & Pivoting), MITRE ATT&CK Enterprise (14 Tactics with Windows/Linux examples), and NIST Cybersecurity Framework (CSF 2.0).
+
 • Global Cyber Operations (/operations.html): Architectural overview of USCYBERCOM and its subordinate components (AFCYBER, ARCYBER, FLTCYBER, MARFORCYBER, DCDC, CNMF), DISA & STIGs, NATO cyber entities (CyOC, NCIA, CCDCOE), U.S. national cyber agencies (NSA, CISA), and the UK cyber & intelligence architecture (NCF, CSOC, GCHQ, NCSC, GC3).
+
 • CyberPatriot Center (/cyberpatriot/): Dedicated competition command hub featuring live round countdowns, Platinum Tier scoreboards, historical score archives, team rosters, and interactive OS hardening checklists (Windows, Windows Server, Linux, Debian, Linux Mint).
+
 • Edge Access Control (middleware.js): Protects sensitive team competition checklists and live scoreboards behind HMAC-SHA256 signed HttpOnly session cookies and strict Content Security Policy (CSP) headers.
 
 # **⚠️ Disclaimer**
