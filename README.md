@@ -1,9 +1,8 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/logo-banner.svg">
-    <source media="(prefers-color-scheme: light)" srcset="images/logo-banner-light.svg">
-    <img alt="Cyber Command Center (C3)" src="images/logo-banner.svg" width="560">
-  </picture>
+  <a href="https://vercel.app">
+    <img src="images/logo-banner.svg#gh-dark-mode-only" alt="Cyber Command Center (C3)" width="560">
+    <img src="images/logo-banner-light.svg#gh-light-mode-only" alt="Cyber Command Center (C3)" width="560">
+  </a>
 </p>
 
 
