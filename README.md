@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://vercel.app">
+  <a href="https://cybercommandcenter.vercel.app">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-banner.svg?v=2">
       <source media="(prefers-color-scheme: light)" srcset="images/logo-banner-light.svg?v=2">
