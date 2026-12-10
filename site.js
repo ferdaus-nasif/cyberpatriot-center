@@ -5,7 +5,11 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // nav
 const nav=$('#nav'),tg=$('#navToggle'),hd=$('header');
 tg.addEventListener('click',()=>{const o=nav.classList.toggle('open');tg.setAttribute('aria-expanded',o)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))tg.click()});
+const dropdowns=$$('.nav-dropdown');
+const closeDropdowns=()=>dropdowns.forEach(d=>{d.classList.remove('open');$('.dropdown-toggle',d).setAttribute('aria-expanded','false')});
+dropdowns.forEach(d=>{const t=$('.dropdown-toggle',d);t.addEventListener('click',e=>{e.stopPropagation();const o=!d.classList.contains('open');closeDropdowns();d.classList.toggle('open',o);t.setAttribute('aria-expanded',o)})});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-dropdown'))closeDropdowns()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDropdowns();if(nav.classList.contains('open'))tg.click()}});
 const sc=()=>hd.classList.toggle('scrolled',scrollY>8);sc();addEventListener('scroll',sc,{passive:true});
 
 // lens cursor (mouse devices only)
@@ -47,7 +51,7 @@ if(hero){
 // countdown
 const clock=$('#clock');
 if(clock){
-  const T=new Date('2026-12-12T08:30:00').getTime(),els=['d','h','m','s'].map(u=>$(`[data-u=${u}]`,clock));
+  const T=new Date('2026-12-12T08:00:00').getTime(),els=['d','h','m','s'].map(u=>$(`[data-u=${u}]`,clock));
   const tick=()=>{const t=T-Date.now();
     if(t<=0){clock.className='clock live';clock.textContent='STATES IS LIVE, SEAL TEAM SIX';return true}
     [Math.floor(t/864e5),Math.floor(t%864e5/36e5),Math.floor(t%36e5/6e4),Math.floor(t%6e4/1e3)].forEach((n,i)=>{

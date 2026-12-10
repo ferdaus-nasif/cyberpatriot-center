@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Defense Frameworks - C3</title>
+  <meta name="description" content="MITRE ATT&CK, the Diamond Model, and the Cyber Kill Chain for cyber defense analysis.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/index.html"><svg class="c3-delta" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><defs><linearGradient id="delta-border" x1="12" y1="8" x2="88" y2="86" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#94a3b8"/></linearGradient><clipPath id="orbit-back"><rect x="0" y="0" width="100" height="48"/></clipPath><clipPath id="orbit-front"><rect x="0" y="48" width="100" height="52"/></clipPath></defs><ellipse cx="50" cy="48" rx="46" ry="12" transform="rotate(-18 50 48)" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="5 5" clip-path="url(#orbit-back)"/><path d="M50 8 L88 86 L50 70 L12 86 Z" fill="rgba(9, 14, 22, 0.95)" stroke="url(#delta-border)" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="48" rx="46" ry="12" transform="rotate(-18 50 48)" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="5 5" clip-path="url(#orbit-front)"/><circle cx="91" cy="35" r="3" fill="#ffffff"/><text x="50" y="45" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="18" letter-spacing="-0.5">C3</text></svg><span>Cyber Command Center</span></a>
+    <nav id="nav" aria-label="Main"><ul><li><a href="/index.html">Home</a></li><li><a href="/pages/frameworks.html" aria-current="page">Frameworks</a></li><li><a href="/pages/operations.html">Operations</a></li><li class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="cyberpatriot-menu">CyberPatriot Center ▾</button><ul class="dropdown-menu" id="cyberpatriot-menu"><li><a href="/cyberpatriot/center.html">Team Hub</a></li><li><a href="/cyberpatriot/pages/team.html">The Team</a></li><li><a href="/cyberpatriot/pages/scores.html">Scores</a></li><li><a href="/cyberpatriot/pages/archives.html">Score Archives</a></li><li><a href="/cyberpatriot/pages/resources.html">Checklists &amp; Resources</a></li></ul></li></ul></nav>
+    <button class="menu" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </header>
+  <main>
+    <section class="wrap page-head">
+      <span class="chip"><i></i>TACTICAL REFERENCE</span>
+      <h1>Cyber Defense Frameworks</h1>
+      <p>Phase-by-phase reference for disrupting intrusion chains, pivoting across intrusion evidence, and mapping attacker behavior to defender-ready ATT&amp;CK tactics.</p>
+    </section>
+
+    <section class="wrap sec" aria-labelledby="kill-chain-title">
+      <h2 class="label" id="kill-chain-title">Lockheed Martin Cyber Kill Chain — 7 Sequential Phases</h2>
+      <p class="sub">Break the chain at the earliest phase possible. Each phase pairs attacker activity with a practical defensive countermeasure.</p>
+      <ol class="cl">
+        <li><strong>Reconnaissance</strong><p><b>Attacker action:</b> Harvest target emails, exposed ports, OS versions, and employee information through OSINT and network scanning.</p><p><b>Defensive countermeasure:</b> Minimize the external attack surface and monitor scan telemetry.</p></li>
+        <li><strong>Weaponization</strong><p><b>Attacker action:</b> Couple an exploit with a remote-access payload in a deliverable file, such as a malicious macro or script.</p><p><b>Defensive countermeasure:</b> Use threat intelligence and YARA/signature rules to identify and block weaponized artifacts.</p></li>
+        <li><strong>Delivery</strong><p><b>Attacker action:</b> Transmit the weaponized payload through phishing email, a malicious link, or removable USB media.</p><p><b>Defensive countermeasure:</b> Apply email filtering, web proxies, attachment controls, and user awareness training.</p></li>
+        <li><strong>Exploitation</strong><p><b>Attacker action:</b> Trigger a vulnerability in an application, browser, or unpatched service such as SMB or RDP to execute code.</p><p><b>Defensive countermeasure:</b> Patch operating systems and applications rapidly, and enable exploit mitigation controls.</p></li>
+        <li><strong>Installation</strong><p><b>Attacker action:</b> Establish persistence through Scheduled Tasks, Registry Run keys, startup folders, or rogue services.</p><p><b>Defensive countermeasure:</b> Audit startup items, scheduled tasks, service changes, and enforce least privilege.</p></li>
+        <li><strong>Command &amp; Control (C2)</strong><p><b>Attacker action:</b> Open an outbound covert channel to attacker infrastructure for remote control and tasking.</p><p><b>Defensive countermeasure:</b> Enforce egress firewall rules, DNS filtering, and network anomaly detection.</p></li>
+        <li><strong>Actions on Objectives</strong><p><b>Attacker action:</b> Complete the mission through data exfiltration, credential dumping, privilege escalation, or ransomware encryption.</p><p><b>Defensive countermeasure:</b> Use DLP, network segmentation, privileged-access controls, and immutable backups.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap sec" aria-labelledby="diamond-title">
+      <h2 class="label" id="diamond-title">Diamond Model of Intrusion Analysis — 4 Core Vertices</h2>
+      <p class="sub">The model links four connected facts about an intrusion. Analysts pivot from one verified vertex to discover and validate the others.</p>
+      <div class="bento">
+        <article class="card feat s3"><p class="states-tier">VERTEX 1</p><h3>Adversary</h3><p>The threat actor or operator behind the intrusion—such as a nation-state APT, cybercriminal syndicate, hacktivist, or insider. Evaluate motivation: espionage, financial gain, disruption, or retaliation.</p></article>
+        <article class="card feat s3"><p class="states-tier">VERTEX 2</p><h3>Capability</h3><p>The tools, exploits, malware families, scripts, and Tactics, Techniques, and Procedures (TTPs) used to compromise targets. Capability reveals <em>how</em> the adversary operates.</p></article>
+        <article class="card feat s3"><p class="states-tier">VERTEX 3</p><h3>Infrastructure</h3><p>The physical or logical systems used for payload delivery and C2—malicious domains, IP addresses, compromised servers, proxy networks, and hosting services.</p></article>
+        <article class="card feat s3"><p class="states-tier">VERTEX 4</p><h3>Victim</h3><p>The target organization, network, host, or user persona—and the specific assets or data at risk. Victim context helps assess exposure, impact, and likely targeting.</p></article>
+      </div>
+      <div class="warn pivot-callout">
+        <p><strong>Analytic Pivoting:</strong> A discovery in one verified vertex expands the investigation. For example, a C2 IP found in <strong>Infrastructure</strong> can be searched across DNS, firewall, and endpoint logs to uncover the malware <strong>Capability</strong>, correlate related infrastructure, and attribute the campaign to an <strong>Adversary</strong>.</p>
+        <div class="meta-grid">
+          <article class="meta-card"><h3>Socio-Political Meta-Feature</h3><p>Captures the human context and <em>why</em> behind an intrusion—adversary intent, geopolitical or financial motivation, and the relationship between adversary and victim.</p></article>
+          <article class="meta-card"><h3>Technology Meta-Feature</h3><p>Captures the technical context and <em>how</em>—the protocols, network architecture, and operating mechanisms linking Capability, Infrastructure, and Victim.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap sec" aria-labelledby="attack-title">
+      <h2 class="label" id="attack-title">MITRE ATT&amp;CK Enterprise — 14 Tactics in Kill-Chain Order</h2>
+      <p class="sub">Tactics describe adversary goals. The Windows / Linux examples below connect those goals directly to CyberPatriot hardening and detection.</p>
+      <div class="bento">
+        <article class="card s2"><p class="states-tier">01 · RECONNAISSANCE</p><h3>Gather Target Information</h3><p>Active scanning and phishing for information identify exposed hosts, accounts, technologies, and people.</p><p><b>Windows / Linux example:</b> Detect external port scans, account-enumeration probes, or suspicious public-source collection.</p></article>
+        <article class="card s2"><p class="states-tier">02 · RESOURCE DEVELOPMENT</p><h3>Acquire &amp; Stage Resources</h3><p>Adversaries acquire domains, infrastructure, accounts, malware, or exploits before attacking.</p><p><b>Windows / Linux example:</b> Hunt newly registered domains, staged payloads, and unauthorized account or certificate creation.</p></article>
+        <article class="card s2"><p class="states-tier">03 · INITIAL ACCESS</p><h3>Enter the Target Environment</h3><p>Phishing, valid compromised accounts, removable media, and public-facing exploits provide the first foothold.</p><p><b>Windows / Linux example:</b> Block malicious attachments, disable stale accounts, and patch internet-facing services.</p></article>
+        <article class="card s2"><p class="states-tier">04 · EXECUTION</p><h3>Run Malicious Code</h3><p>Attackers execute scripts or interpreters to perform tasks and deploy payloads.</p><p><b>Windows / Linux example:</b> Restrict PowerShell, CMD, Bash, script execution, and unsigned or obfuscated command lines.</p></article>
+        <article class="card s2"><p class="states-tier">05 · PERSISTENCE</p><h3>Maintain Foothold</h3><p>Persistence survives reboots and user sessions through startup mechanisms or accounts.</p><p><b>Windows / Linux example:</b> Audit Scheduled Tasks, Registry Run keys, rogue local admins, startup folders, and cron jobs.</p></article>
+        <article class="card s2"><p class="states-tier">06 · PRIVILEGE ESCALATION</p><h3>Gain Higher Privileges</h3><p>Adversaries exploit weak permissions or configuration to operate with elevated rights.</p><p><b>Windows / Linux example:</b> Review UAC bypass paths, weak service permissions, setuid binaries, and <code>sudo</code> misconfigurations.</p></article>
+        <article class="card s2"><p class="states-tier">07 · DEFENSE EVASION</p><h3>Avoid Detection</h3><p>Attackers disable controls, erase evidence, or disguise files and processes as legitimate.</p><p><b>Windows / Linux example:</b> Alert on Defender/firewall disabling, Event Log clearing, process masquerading, and tamper attempts.</p></article>
+        <article class="card s2"><p class="states-tier">08 · CREDENTIAL ACCESS</p><h3>Steal Authentication Material</h3><p>Credential dumping, brute force, keylogging, and password-file theft enable impersonation.</p><p><b>Windows / Linux example:</b> Protect LSASS, enforce lockouts, restrict debug privileges, and secure <code>/etc/shadow</code>.</p></article>
+        <article class="card s2"><p class="states-tier">09 · DISCOVERY</p><h3>Map the Environment</h3><p>Adversaries enumerate users, hosts, shares, services, network paths, and security controls.</p><p><b>Windows / Linux example:</b> Monitor <code>net user</code>, <code>whoami</code>, <code>netstat</code>, <code>id</code>, <code>ss</code>, and unusual enumeration bursts.</p></article>
+        <article class="card s2"><p class="states-tier">10 · LATERAL MOVEMENT</p><h3>Move Across Systems</h3><p>Valid accounts and remote administration channels enable access to additional hosts.</p><p><b>Windows / Linux example:</b> Restrict RDP, SMB admin shares, PsExec, and SSH pivoting; require MFA and segmentation.</p></article>
+        <article class="card s2"><p class="states-tier">11 · COLLECTION</p><h3>Gather Target Data</h3><p>Attackers stage sensitive files and collect screen, clipboard, audio, or keystroke data.</p><p><b>Windows / Linux example:</b> Detect archive staging, keylogging, screen capture, and unusual access to sensitive directories.</p></article>
+        <article class="card s2"><p class="states-tier">12 · COMMAND &amp; CONTROL</p><h3>Maintain Remote Control</h3><p>C2 channels provide tasking and data exchange between compromised hosts and attacker infrastructure.</p><p><b>Windows / Linux example:</b> Block encrypted HTTPS/DNS tunneling, non-standard ports, and unauthorized outbound beacons.</p></article>
+        <article class="card s2"><p class="states-tier">13 · EXFILTRATION</p><h3>Transfer Stolen Data</h3><p>Attackers upload archives or sensitive records through C2 channels or approved cloud storage.</p><p><b>Windows / Linux example:</b> Apply DLP, outbound transfer limits, egress inspection, and anomalous upload alerts.</p></article>
+        <article class="card s2"><p class="states-tier">14 · IMPACT</p><h3>Disrupt or Destroy</h3><p>Adversaries encrypt data, stop services, deny availability, or destroy evidence and systems.</p><p><b>Windows / Linux example:</b> Detect ransomware encryption, service stop, denial-of-service activity, and destructive file deletion.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap sec" aria-labelledby="nist-csf-title">
+      <h2 class="label" id="nist-csf-title">NIST Cybersecurity Framework (CSF 2.0)</h2>
+      <p class="sub">The federal and enterprise standard for managing cybersecurity risk across six continuous core functions.</p>
+      <div class="bento">
+        <article class="card feat s2"><p class="states-tier">GOVERN (GV)</p><h3>Govern</h3><p>Establish and monitor the organization's cybersecurity risk management strategy, policies, roles, responsibilities, and supply-chain oversight.</p></article>
+        <article class="card feat s2"><p class="states-tier">IDENTIFY (ID)</p><h3>Identify</h3><p>Asset management, risk assessment, and vulnerability discovery—understanding what systems, data, and users exist across the environment before defending them.</p></article>
+        <article class="card feat s2"><p class="states-tier">PROTECT (PR)</p><h3>Protect</h3><p>Implement safeguards to secure infrastructure and data—access control, least privilege, security awareness training, data encryption, and baseline system hardening.</p></article>
+        <article class="card feat s2"><p class="states-tier">DETECT (DE)</p><h3>Detect</h3><p>Continuous security monitoring and anomaly detection—analyzing logs, network traffic, and endpoint telemetry to spot intrusions quickly.</p></article>
+        <article class="card feat s2"><p class="states-tier">RESPOND (RS)</p><h3>Respond</h3><p>Contain, analyze, and mitigate active cybersecurity incidents—executing incident response playbooks, communications, and threat eradication.</p></article>
+        <article class="card feat s2"><p class="states-tier">RECOVER (RC)</p><h3>Recover</h3><p>Restore impaired systems, services, and data to normal operations—verifying integrity, applying lessons learned, and strengthening resilience.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="footer-brand" href="/index.html"><svg class="footer-delta" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="delta-border" x1="12" y1="8" x2="88" y2="86" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#94a3b8"/></linearGradient><clipPath id="orbit-back"><rect x="0" y="0" width="100" height="48"/></clipPath><clipPath id="orbit-front"><rect x="0" y="48" width="100" height="52"/></clipPath></defs><ellipse cx="50" cy="48" rx="46" ry="12" transform="rotate(-18 50 48)" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="5 5" clip-path="url(#orbit-back)"/><path d="M50 8 L88 86 L50 70 L12 86 Z" fill="rgba(9, 14, 22, 0.95)" stroke="url(#delta-border)" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="48" rx="46" ry="12" transform="rotate(-18 50 48)" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="5 5" clip-path="url(#orbit-front)"/><circle cx="91" cy="35" r="3" fill="#ffffff"/><text x="50" y="45" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="18" letter-spacing="-0.5">C3</text></svg><span>Cyber Command Center</span></a><span>Not affiliated with CyberPatriot, AFA, Department of Defense (DoD)/Department of War (DoW), Department of the Navy, Intelligence Community (IC), or Independence High School.</span></div></footer>
+</body>
+</html>

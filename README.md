@@ -1,9 +1,20 @@
-# 🛡️ CyberPatriot Center
+<p align="center">
+  <img src="images/logo-banner.svg" alt="Cyber Command Center (C3)" width="540">
+</p>
 
-Welcome to **CyberPatriot Center**, a website for all info about CyberPatriot at Independence High School. This is specifically for Team 6, also preferably called "SEAL Team Six".
+Welcome to Cyber Command Center (C3)—a student cybersecurity intelligence hub, tactical framework reference, and competition operations platform built for Independence High School's CyberPatriot Team 6 ("SEAL Team Six").
 
-# 🚀 **Link:**
-**▲ Vercel**: https://cyberpatriotcenter.vercel.app
+# **🚀 Live Deployment**
 
----
-# **DISCLAIMER: THIS IS A NON-COMMERCIAL STUDENT PORTFOLIO PROJECT. IT IS NOT AFFILIATED WITH, ENDORSED BY, OR CONNECTED TO CYBERPATRIOT, THE AIR FORCE ASSOCIATION (AFA), OR INDEPENDENCE HIGH SCHOOL. THE NICKNAME "SEAL TEAM SIX" IS USED PURELY FOR REGIONAL COMPETITION TEAM MORALE AND DOES NOT IMPLY ANY AFFILIATION WITH THE UNITED STATES DEPARTMENT OF THE NAVY OR THE U.S. DEPARTMENT OF WAR.**
+• ▲ Vercel: https://cybercommandcenter.vercel.app
+
+# **🧭 Platform Overview & Features**
+
+• Threat Intelligence Frameworks (/frameworks.html): Phase-by-phase breakdowns of the Lockheed Martin Cyber Kill Chain (7 Phases), Diamond Model of Intrusion Analysis (4 Vertices & Pivoting), MITRE ATT&CK Enterprise (14 Tactics with Windows/Linux examples), and NIST Cybersecurity Framework (CSF 2.0).
+• Global Cyber Operations (/operations.html): Architectural overview of USCYBERCOM and its subordinate components (AFCYBER, ARCYBER, FLTCYBER, MARFORCYBER, DCDC, CNMF), DISA & STIGs, NATO cyber entities (CyOC, NCIA, CCDCOE), U.S. national cyber agencies (NSA, CISA), and the UK cyber & intelligence architecture (NCF, CSOC, GCHQ, NCSC, GC3).
+• CyberPatriot Center (/cyberpatriot/): Dedicated competition command hub featuring live round countdowns, Platinum Tier scoreboards, historical score archives, team rosters, and interactive OS hardening checklists (Windows, Windows Server, Linux, Debian, Linux Mint).
+• Edge Access Control (middleware.js): Protects sensitive team competition checklists and live scoreboards behind HMAC-SHA256 signed HttpOnly session cookies and strict Content Security Policy (CSP) headers.
+
+# **⚠️ Disclaimer**
+
+THIS IS A NON-COMMERCIAL STUDENT PORTFOLIO PROJECT. IT IS NOT AFFILIATED WITH, ENDORSED BY, OR CONNECTED TO CYBERPATRIOT, THE AIR FORCE ASSOCIATION (AFA), THE U.S. DEPARTMENT OF DEFENSE (DoD) / DEPARTMENT OF WAR (DoW), THE U.S. DEPARTMENT OF THE NAVY, THE INTELLIGENCE COMMUNITY (IC), OR INDEPENDENCE HIGH SCHOOL. THE NICKNAME "SEAL TEAM SIX" IS USED PURELY FOR REGIONAL COMPETITION TEAM MORALE AND DOES NOT IMPLY ANY OFFICIAL MILITARY OR GOVERNMENT AFFILIATION.

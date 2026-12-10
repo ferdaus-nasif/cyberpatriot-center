@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Checklist - CyberPatriot Center</title>
+  <meta name="description" content="Linux hardening checklist for CyberPatriot.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/index.html"><svg class="c3-delta" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><defs><linearGradient id="delta-border" x1="12" y1="8" x2="88" y2="86" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#94a3b8"/></linearGradient><clipPath id="orbit-back"><rect x="0" y="0" width="100" height="48"/></clipPath><clipPath id="orbit-front"><rect x="0" y="48" width="100" height="52"/></clipPath></defs><ellipse cx="50" cy="48" rx="46" ry="12" transform="rotate(-18 50 48)" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="5 5" clip-path="url(#orbit-back)"/><path d="M50 8 L88 86 L50 70 L12 86 Z" fill="rgba(9, 14, 22, 0.95)" stroke="url(#delta-border)" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="48" rx="46" ry="12" transform="rotate(-18 50 48)" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="5 5" clip-path="url(#orbit-front)"/><circle cx="91" cy="35" r="3" fill="#ffffff"/><text x="50" y="45" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="18" letter-spacing="-0.5">C3</text></svg><span>Cyber Command Center</span></a><nav id="nav" aria-label="Main"><ul><li><a href="/index.html">Home</a></li><li><a href="/pages/frameworks.html">Frameworks</a></li><li><a href="/pages/operations.html">Operations</a></li><li class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="cyberpatriot-menu" aria-current="page">CyberPatriot Center &#9662;</button><ul class="dropdown-menu" id="cyberpatriot-menu"><li><a href="/cyberpatriot/center.html">Team Hub</a></li><li><a href="/cyberpatriot/pages/team.html">The Team</a></li><li><a href="/cyberpatriot/pages/scores.html">Scores</a></li><li><a href="/cyberpatriot/pages/archives.html">Score Archives</a></li><li><a href="/cyberpatriot/pages/resources.html">Checklists &amp; Resources</a></li></ul></li></ul></nav><button class="menu" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></header>
+  <main>
+<section class="wrap page-head"><h1>Linux Checklist</h1><p>Work top to bottom. Tap an item to check it off; your progress is saved on this device.</p></section>
+    <section class="wrap sec">
+      <p class="warn"><strong>Do not proceed without investigating the forensics questions and the README file.</strong></p>
+      <div class="cl-bar" role="status"><span id="cl-txt">0 of 0 done</span><div class="track"><i id="cl-fill"></i></div><button class="btn ghost sm" id="cl-reset" type="button">Reset</button></div>
+      <ol class="cl">
+        <li><strong>Users & Groups</strong>
+          <ol class="checklist-sublist">
+            <li>Review getent passwd.</li>
+            <li>Review sudo group.</li>
+            <li>Remove or disable unauthorized accounts only if README permits.</li>
+          </ol>
+        </li>
+        
+        <li><strong>Updates</strong>
+          <ol class="checklist-sublist">
+            <li>sudo apt update</li>
+            <li>sudo apt full-upgrade</li>
+          </ol>
+        </li>
+        
+        <li><strong>Services</strong>
+          <ol class="checklist-sublist">
+            <li>Review systemctl services.</li>
+            <li>Disable unnecessary services only after confirming they are not required.</li>
+            <li>Check SSH, Apache, Samba, FTP, Docker.</li>
+          </ol>
+        </li>
+        
+        <li><strong>SSH</strong>
+          <ol class="checklist-sublist">
+            <li>Inspect /etc/ssh/sshd_config.</li>
+            <li>Disable root login unless required.</li>
+          </ol>
+        </li>
+        
+        <li><strong>Firewall</strong>
+          <ol class="checklist-sublist">
+            <li>Check ufw status.</li>
+            <li>Allow only required ports.</li>
+          </ol>
+        </li>
+        
+        <li><strong>Scheduled Tasks</strong>
+          <ol class="checklist-sublist">
+            <li>Review cron jobs and systemd timers.</li>
+          </ol>
+        </li>
+        
+        <li><strong>Malware</strong>
+          <ol class="checklist-sublist">
+            <li>ps aux</li>
+            <li>ss -tulpn</li>
+            <li>Review authorized_keys</li>
+            <li>Inspect startup scripts.</li>
+          </ol>
+        </li>
+        
+        <li><strong>Permissions</strong>
+          <ol class="checklist-sublist">
+            <li>Review SUID/SGID binaries.</li>
+            <li>Review world-writable files.</li>
+            <li>Protect /etc/shadow.</li>
+          </ol>
+        </li>
+
+        <li><strong>Logs</strong>
+          <ol class="checklist-sublist">
+            <li>Protect /etc/shadow.</li>
+          </ol>
+        </li>
+
+        <li><strong>Quick Commands</strong>
+          <ol class="checklist-sublist">
+            <li>whoami</li>
+            <li>hostnamectl</li>
+            <li>uname -a</li>
+            <li>id</li>
+            <li>groups</li>
+            <li>passwd</li>
+            <li>systemctl</li>
+            <li>journalctl</li>
+            <li>ufw status</li>
+            <li>find / -perm -4000 2>/dev/null</li>
+          </ol>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="footer-brand" href="/index.html"><svg class="footer-delta" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="delta-border" x1="12" y1="8" x2="88" y2="86" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#94a3b8"/></linearGradient><clipPath id="orbit-back"><rect x="0" y="0" width="100" height="48"/></clipPath><clipPath id="orbit-front"><rect x="0" y="48" width="100" height="52"/></clipPath></defs><ellipse cx="50" cy="48" rx="46" ry="12" transform="rotate(-18 50 48)" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="5 5" clip-path="url(#orbit-back)"/><path d="M50 8 L88 86 L50 70 L12 86 Z" fill="rgba(9, 14, 22, 0.95)" stroke="url(#delta-border)" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="48" rx="46" ry="12" transform="rotate(-18 50 48)" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="5 5" clip-path="url(#orbit-front)"/><circle cx="91" cy="35" r="3" fill="#ffffff"/><text x="50" y="45" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="18" letter-spacing="-0.5">C3</text></svg><span>Cyber Command Center</span></a><span>Not affiliated with CyberPatriot, AFA, Department of Defense (DoD)/Department of War (DoW), Department of the Navy, Intelligence Community (IC), or Independence High School.</span></div></footer>
+</body>
+</html>

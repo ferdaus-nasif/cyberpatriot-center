@@ -5,18 +5,18 @@ const COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
 
 export const config = {
   matcher: [
-    '/pages/windows.html',
-    '/pages/windows',
-    '/pages/linux.html',
-    '/pages/linux',
-    '/pages/server.html',
-    '/pages/server',
-    '/pages/debian.html',
-    '/pages/debian',
-    '/pages/mint.html',
-    '/pages/mint',
-    '/pages/scores.html',
-    '/pages/scores',
+    '/cyberpatriot/pages/windows.html',
+    '/cyberpatriot/pages/windows',
+    '/cyberpatriot/pages/linux.html',
+    '/cyberpatriot/pages/linux',
+    '/cyberpatriot/pages/server.html',
+    '/cyberpatriot/pages/server',
+    '/cyberpatriot/pages/debian.html',
+    '/cyberpatriot/pages/debian',
+    '/cyberpatriot/pages/mint.html',
+    '/cyberpatriot/pages/mint',
+    '/cyberpatriot/pages/scores.html',
+    '/cyberpatriot/pages/scores',
   ],
 };
 
@@ -85,6 +85,7 @@ function loginResponse(status, checklistPath, message = '') {
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
   <title>Team Resources Access</title>
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
@@ -120,7 +121,7 @@ function loginResponse(status, checklistPath, message = '') {
         <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
         <button type="submit">Continue</button>
       </form>
-      <a class="guide-return" href="/">&larr; Return to Command Center</a>
+      <a class="guide-return" href="/cyberpatriot/center.html">&larr; Return to CyberPatriot Center</a>
     </main>
   </div>
   <script>
@@ -207,7 +208,7 @@ export default async function middleware(request) {
       status: 303,
       headers: {
         'Location': checklistPath,
-        'Set-Cookie': `${COOKIE_NAME}=${expiry}.${signature}; Path=/pages/; Max-Age=${COOKIE_MAX_AGE}; HttpOnly; Secure; SameSite=Strict`,
+        'Set-Cookie': `${COOKIE_NAME}=${expiry}.${signature}; Path=/cyberpatriot/pages/; Max-Age=${COOKIE_MAX_AGE}; HttpOnly; Secure; SameSite=Strict`,
         'Cache-Control': 'no-store',
       },
     });
