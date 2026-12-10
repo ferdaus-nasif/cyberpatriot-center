@@ -1,7 +1,10 @@
 <p align="center">
   <a href="https://vercel.app">
-    <img src="images/logo-banner.svg#gh-dark-mode-only" alt="Cyber Command Center (C3)" width="560">
-    <img src="images/logo-banner-light.svg#gh-light-mode-only" alt="Cyber Command Center (C3)" width="560">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="images/logo-banner.svg?v=2">
+      <source media="(prefers-color-scheme: light)" srcset="images/logo-banner-light.svg?v=2">
+      <img alt="Cyber Command Center (C3)" src="images/logo-banner.svg?v=2" width="560">
+    </picture>
   </a>
 </p>
 
