@@ -51,7 +51,7 @@ if(hero){
 // countdown
 const clock=$('#clock');
 if(clock){
-  const T=new Date('2026-12-12T08:00:00').getTime(),els=['d','h','m','s'].map(u=>$(`[data-u=${u}]`,clock));
+  const T=new Date('2026-12-12T08:30:00').getTime(),els=['d','h','m','s'].map(u=>$(`[data-u=${u}]`,clock));
   const tick=()=>{const t=T-Date.now();
     if(t<=0){clock.className='clock live';clock.textContent='STATES IS LIVE, SEAL TEAM SIX';return true}
     [Math.floor(t/864e5),Math.floor(t%864e5/36e5),Math.floor(t%36e5/6e4),Math.floor(t%6e4/1e3)].forEach((n,i)=>{
